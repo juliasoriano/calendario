@@ -168,8 +168,6 @@ button{font:inherit;color:inherit}
   border:1.5px solid var(--ink);
 }
 
-.status.is-preview{background:var(--gold)}
-
 /* --------------------------------------------------------------------------
    Grid irregular: 2 columnas en móvil estrecho → 3 → 4 → 6
    -------------------------------------------------------------------------- */
@@ -380,7 +378,7 @@ button{font:inherit;color:inherit}
 }
 
 /* --------------------------------------------------------------------------
-   Pie y modo vista previa
+   Pie
    -------------------------------------------------------------------------- */
 .footer{
   display:flex;
@@ -398,26 +396,6 @@ button{font:inherit;color:inherit}
   font-weight:700;
   color:var(--muted);
 }
-
-.preview-btn{
-  padding:6px 12px;
-  border:2px solid var(--ink);
-  border-radius:999px;
-  box-shadow:2px 2px 0 var(--ink);
-  background:var(--white);
-  font-family:var(--text);
-  font-size:.74rem;
-  font-weight:700;
-  opacity:.72;
-  cursor:pointer;
-  touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
-  transition:opacity .18s ease,transform .18s ease;
-}
-
-.preview-btn:hover,.preview-btn:focus-visible{opacity:1}
-.preview-btn:active{transform:translate(1px,1px)}
-.preview-btn[aria-pressed="true"]{background:var(--gold);opacity:1}
 
 /* --------------------------------------------------------------------------
    Aviso flotante
@@ -673,14 +651,13 @@ button{font:inherit;color:inherit}
     <p class="hero__kicker">Diciembre 2026 · Para ti</p>
     <h1>Veinticuatro días<span>para quererte</span></h1>
     <p class="hero__sub">Una ventanita nueva cada mañana. Un poquito de magia, solo para ti.</p>
-    <p class="status" id="status">Diciembre 2026 · una ventanita cada día</p>
+    <p class="status">Diciembre 2026 · una ventanita cada día</p>
   </header>
 
   <section class="calendar" id="calendar" aria-label="Calendario de Adviento"></section>
 
   <footer class="footer">
     <p class="footer__note">Hecho con cariño y un poco de nieve ✦</p>
-    <button class="preview-btn" id="previewToggle" type="button" aria-pressed="true">Vista previa: activa</button>
   </footer>
 </main>
 
@@ -716,27 +693,24 @@ button{font:inherit;color:inherit}
 
 <script>
 /* ==========================================================================
-   Ajustes de diseño
+   Ajustes
    ========================================================================== */
-const DEV_UNLOCK_ALL = true;
-
 const YEAR = 2026;
 const MONTH = 11; /* diciembre (0 = enero) */
 const STORAGE_KEY = 'adviento2026:abiertas';
-const PREVIEW_KEY = 'adviento2026:preview';
 
 /* ==========================================================================
    ADVENT_DATA · rellena title y htmlContent cuando quieras, día a día.
    htmlContent admite HTML (p, strong, em, ul, blockquote, imgs…).
    ========================================================================== */
 const ADVENT_DATA = [
-  { day: 1,  doorImage: null,                    title: '', htmlContent: '' },
-  { day: 2,  doorImage: 'assets/img/dia2.png',   title: '', htmlContent: '' },
-  { day: 3,  doorImage: null,                    title: '', htmlContent: '' },
+  { day: 1,  doorImage: null,                    title: 'Hola cariiiiiiiiiiiii', htmlContent: 'Ya sabes que tenía ganas de hacerte un calendario de adviento y en pensado en este pequeñito, no es gran cosa pero otro año tocara uno de verdad jjj. Espero que te guste, te quiero!<3' },
+  { day: 2,  doorImage: 'assets/img/dia2.png',   title: 'Feliz aniversario besil!!', htmlContent: 'Hace justo un año del día que este elfo chiquitito se envalentonó y se atrevió a darle un beso a la chica más guapa del mundo. Fue algo que me daba tanto miedo y que esperé tanto para hacer porque ya sabes que me pongo siempre en lo peor y, contra todo pronóstico, todo lo que ha pasado después de ese beso no ha podido ser mejor. Ojala seguir dándote besos toda la vida. Te quiero <3' },
+  { day: 3,  doorImage: null,                    title: 'Un elfo graduado!', htmlContent: '   <p>Hace poco creo que mi pequeña desastrilla perdió algo...</p> <img src="./assets/img/gradu.jpeg" alt="Un elfo graduado!"><p>Así que esto es un vale para que puedas canjearlo por una foto suya (solo se puede cajear una vez así que no vale volver a perderla!) (Canjeable a partir del 5 de enero) :)</p><p>Te quiero <3' },
   { day: 4,  doorImage: 'assets/img/dia4.png',   title: '', htmlContent: '' },
-  { day: 5,  doorImage: null,                    title: '', htmlContent: '' },
+  { day: 5,  doorImage: null,                    title: 'Sorpresaaaaaaaaaaa', htmlContent: 'Hoy el elfo le ha pedido ayuda a sus amigos elfos para que te de algunas sorpresitas, sé que te encantaran. Te quiero <3' },
   { day: 6,  doorImage: 'assets/img/dia6.png',   title: '', htmlContent: '' },
-  { day: 7,  doorImage: null,                    title: '', htmlContent: '' },
+  { day: 7,  doorImage: null,                    title: '', htmlContent: '<p>Holahola, hoy hay otra sorpresita que el elfo ha hecho para las dos. Pídesela venga!!! </p><p>Te quiero <3<p>' },
   { day: 8,  doorImage: 'assets/img/dia8.png',   title: '', htmlContent: '' },
   { day: 9,  doorImage: null,                    title: '', htmlContent: '' },
   { day: 10, doorImage: 'assets/img/dia10.png',  title: '', htmlContent: '' },
@@ -875,18 +849,7 @@ function readOpened(){
   }
 }
 
-function readPreview(){
-  try{
-    const raw = localStorage.getItem(PREVIEW_KEY);
-    if(raw === null) return DEV_UNLOCK_ALL;
-    return raw === '1';
-  }catch(err){
-    return DEV_UNLOCK_ALL;
-  }
-}
-
 const opened = readOpened();
-let previewMode = readPreview();
 
 function saveOpened(){
   try{
@@ -894,15 +857,8 @@ function saveOpened(){
   }catch(err){ /* modo privado de Safari: seguimos sin guardar */ }
 }
 
-function savePreview(){
-  try{
-    localStorage.setItem(PREVIEW_KEY, previewMode ? '1' : '0');
-  }catch(err){ /* ignorado */ }
-}
-
 function isUnlocked(day){
-  if(previewMode) return true;
-  /*Constructor local = 00:00 hora del dispositivo, nunca UTC */
+  /* Constructor local = 00:00 hora del dispositivo, nunca UTC */
   return Date.now() >= new Date(YEAR, MONTH, day, 0, 0, 0, 0).getTime();
 }
 
@@ -911,8 +867,6 @@ function isUnlocked(day){
    ========================================================================== */
 const calendar = document.getElementById('calendar');
 const toast = document.getElementById('toast');
-const statusEl = document.getElementById('status');
-const previewBtn = document.getElementById('previewToggle');
 const dataByDay = new Map(ADVENT_DATA.map(item => [item.day, item]));
 const doorElements = new Map();
 let toastTimer = null;
@@ -969,10 +923,6 @@ DISPLAY_ORDER.forEach(day => {
   updateDoorState(btn, item.day);
 });
 
-function refreshDoors(){
-  doorElements.forEach((btn, day) => updateDoorState(btn, day));
-}
-
 /* ==========================================================================
    Interacción
    ========================================================================== */
@@ -1005,27 +955,6 @@ function handleDoor(day, btn){
   updateDoorState(btn, day);
   openModal(day);
 }
-
-function updatePreviewUI(){
-  statusEl.textContent = previewMode
-    ? 'Vista previa activa · puedes abrir todos los días'
-    : 'Diciembre 2026 · una ventanita cada día';
-  statusEl.classList.toggle('is-preview', previewMode);
-  previewBtn.textContent = previewMode ? 'Vista previa: activa' : 'Vista previa: desactivada';
-  previewBtn.setAttribute('aria-pressed', String(previewMode));
-}
-
-previewBtn.addEventListener('click', () => {
-  previewMode = !previewMode;
-  savePreview();
-  updatePreviewUI();
-  refreshDoors();
-  showToast(previewMode
-    ? 'Vista previa activa: todas las ventanas se pueden abrir.'
-    : 'Vista previa desactivada: vuelve la fecha real.');
-});
-
-updatePreviewUI();
 
 /* ==========================================================================
    Modal
