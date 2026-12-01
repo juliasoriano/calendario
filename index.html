@@ -705,9 +705,12 @@ const STORAGE_KEY = 'adviento2026:abiertas';
    ========================================================================== */
 const ADVENT_DATA = [
   { day: 1,  doorImage: null,                    title: 'Hola cariiiiiiiiiiiii', htmlContent: 'Ya sabes que tenía ganas de hacerte un calendario de adviento y en pensado en este pequeñito, no es gran cosa pero otro año tocara uno de verdad jjj. Espero que te guste, te quiero!<3' },
-  { day: 2,  doorImage: 'assets/img/dia2.png',   title: 'Feliz aniversario besil!!', htmlContent: 'Hace justo un año del día que este elfo chiquitito se envalentonó y se atrevió a darle un beso a la chica más guapa del mundo. Fue algo que me daba tanto miedo y que esperé tanto para hacer porque ya sabes que me pongo siempre en lo peor y, contra todo pronóstico, todo lo que ha pasado después de ese beso no ha podido ser mejor. Ojala seguir dándote besos toda la vida. Te quiero <3' },
+  { day: 2,  doorImage: 'assets/img/dia2.png',   title: 'Feliz aniversario besil!!', htmlContent: `<p>Hace justo un año del día que este elfo chiquitito se envalentonó y se atrevió a darle un beso a la chica más guapa del mundo. Fue algo que me daba tanto miedo y que esperé tanto para hacer porque ya sabes que me pongo siempre en lo peor y, contra todo pronóstico, todo lo que ha pasado después de ese beso no ha podido ser mejor.</p> 
+  <p>Cada vez que te doy un besito yo también siento cosquillitas en el estómago, y sobre todo, muchas ganas de darte muchísimos más. Si tuviera que elegir no sabría cual elegir entre todos.</p>
+  <p>Me encantan los chiquitos, como cuando estamos viendo una peli y nos damos uno rapidito entre medias. Me encantan los románticos lentitos mientras nos decimos cosas bonitas en la cama. Me encanta cuando me das uno super fuerte cuando te despides para ir a algún sitio. Me encanta cuando estoy triste y me das besitos en la frente. Me encantan los besitos de esquimal cuando estamos haciendo el tonto. Me encanta cuando te inflo el moflete y ya sabes que te estoy pidiendo un besito en la mejilla que me hace sentir la persona más querida del mundo. Y por último ya sabes que tipos de besitos tambien me encantan jjjjjjjjjjj.</p>
+  <p>Ojala seguir dándote besos toda la vida. Te quiero <3</p>` },  
   { day: 3,  doorImage: null,                    title: 'Un elfo graduado!', htmlContent: '   <p>Hace poco creo que mi pequeña desastrilla perdió algo...</p> <img src="./assets/img/gradu.jpeg" alt="Un elfo graduado!"><p>Así que esto es un vale para que puedas canjearlo por una foto suya (solo se puede cajear una vez así que no vale volver a perderla!) (Canjeable a partir del 5 de enero) :)</p><p>Te quiero <3' },
-  { day: 4,  doorImage: 'assets/img/dia4.png',   title: '', htmlContent: '' },
+  { day: 4,  doorImage: 'assets/img/dia4.png',   title: 'Vale por la mejor tarta del mundo', htmlContent: '<p>Hola cariño, espero que estes super contenta porque aunque no nos vayamos a ver hasta mañana hoy llego a Burgos jjj. Así que como sé que te encantan mis tartitas de queso el pequeño regalito de hoy es un vale por una tartita super rica (o cualquier postre que te apetezca) y te lo hare con extra del ingrediente secreto!</p><p>De verdad que me encanta cocinar para ti y que te guste porque creo que es una forma super bonita de dedicar tiempo, paciencia y amor hacia algo que sé que te gusta.<p></p>(Vale canjeable este finde o para cualquier otro momento que te apetezca y quieras)</p><p>Te quiero <3<p>' },
   { day: 5,  doorImage: null,                    title: 'Sorpresaaaaaaaaaaa', htmlContent: 'Hoy el elfo le ha pedido ayuda a sus amigos elfos para que te de algunas sorpresitas, sé que te encantaran. Te quiero <3' },
   { day: 6,  doorImage: 'assets/img/dia6.png',   title: '', htmlContent: '' },
   { day: 7,  doorImage: null,                    title: '', htmlContent: '<p>Holahola, hoy hay otra sorpresita que el elfo ha hecho para las dos. Pídesela venga!!! </p><p>Te quiero <3<p>' },
@@ -718,7 +721,39 @@ const ADVENT_DATA = [
   { day: 12, doorImage: 'assets/img/dia12.png',  title: '', htmlContent: '' },
   { day: 13, doorImage: null,                    title: '', htmlContent: '' },
   { day: 14, doorImage: null,                    title: '', htmlContent: '' },
-  { day: 15, doorImage: null,                    title: '', htmlContent: '' },
+  { day: 15, doorImage: null,                    title: 'DIA DE PREMIOS', htmlContent:  `
+  <h2> PREMIOS ELFO 2026 </h2>
+
+  <p>Muy buenas noches y bienvenidas a la primera edición de los Premios Elfo.</p>
+
+  <p>El jurado ha deliberado durante aproximadamente 3 segundos (ha sido una decisión bastante fácil, la verdad) y ha decidido que la ganadora de todas las categorías es...</p>
+
+  <h3>REDOBLE DE TAMBORES</h3>
+
+  <h2>CARIIII!!!</h2>
+
+  <p>(también conocida como Elena)</p>
+
+  <img src="./assets/img/premios.jpeg" alt="Un elfo graduado!">
+
+  <p>Y los premios que has ganado son...:</p>
+
+  <ul>
+    <li><strong>Mejores abrazos del mundo</strong></li>
+    <li><strong>Mejores besos del mundo</strong> menos cuando no me los das para provocarme</li>
+    <li><strong>Persona que más dice la palabra PELO del mundo</strong></li>
+    <li><strong>Persona más guapa del mundo recién levantada</strong> y sin recién levantar</li>
+    <li><strong>Mejor fregadora del mundo</strong> (gracias por cumplir tu rol)</li>
+    <li><strong>Persona que menos le gusta trabajar del mundo</strong> ni de mañana ni de tarde ni de noche...</li>
+    <li><strong>Mejor novia del mundo</strong></li>
+  </ul>
+
+  <p>Cada uno de estos premios se puede canjear unicamente por infinitos decimales besos que podrás reclamar cuando quieras.</p>
+
+  <p><strong>¡Enhorabuena! </strong></p>
+
+  <p><em>Firmado: el jurado (el elfo, que te quiere mucho <3).</em></p>
+ `},
   { day: 16, doorImage: 'assets/img/dia16.png',  title: '', htmlContent: '' },
   { day: 17, doorImage: null,                    title: '', htmlContent: '' },
   { day: 18, doorImage: 'assets/img/dia18.png',  title: '', htmlContent: '' },
