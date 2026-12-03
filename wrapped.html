@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elena Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:'Poppins',"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+#app{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s;overflow:hidden}
+.slide.on{opacity:1}
+.in{position:relative;z-index:6;pointer-events:none;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:96px 26px 70px}
+.shapes span{position:absolute;border-radius:50%;background:var(--accent);opacity:.35;animation:fl 9s ease-in-out infinite alternate}
+.shapes span:nth-child(1){width:70vw;height:70vw;max-width:340px;max-height:340px;top:-12%;right:-22%}
+.shapes span:nth-child(2){width:46vw;height:46vw;max-width:230px;max-height:230px;bottom:6%;left:-16%;animation-delay:-3s;border-radius:38%}
+.shapes span:nth-child(3){width:26vw;height:26vw;max-width:120px;max-height:120px;bottom:28%;right:10%;animation-delay:-6s;opacity:.55}
+@keyframes fl{from{transform:translate(0,0) rotate(0)}to{transform:translate(-14px,22px) rotate(25deg)}}
+.a{opacity:0;transform:translateY(26px);transition:opacity .55s,transform .55s}
+.slide.on .a{opacity:1;transform:none;transition-delay:calc(var(--i,0)*100ms + 150ms)}
+.kick{font-weight:700;font-size:clamp(1.05rem,5vw,1.5rem);line-height:1.2;margin:0 0 10px}
+.h1{font-weight:800;font-size:clamp(2.4rem,12.5vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:0}
+.huge{font-size:clamp(3.4rem,19vw,7rem)}
+.big{font-weight:800;font-size:clamp(5.2rem,34vw,11rem);line-height:.85;letter-spacing:-.05em;margin:4px 0 0}
+.unit{font-weight:800;font-size:clamp(1.6rem,8vw,2.6rem);line-height:1.05;letter-spacing:-.02em;margin:10px 0 0}
+.txt{max-width:400px;margin:20px 0 0;font-weight:600;font-size:clamp(1rem,4.4vw,1.2rem);line-height:1.4;opacity:.92}
+.sub{font-weight:700;font-size:clamp(1.2rem,6vw,1.8rem);margin:16px 0 0}
+.list{list-style:none;margin:22px 0 0;padding:0;width:100%}
+.list li{display:flex;align-items:center;gap:16px;padding:11px 0;border-bottom:2px solid rgba(0,0,0,.15)}
+.list b{font-weight:800;font-size:clamp(1.8rem,9vw,2.6rem);min-width:2ch;opacity:.55}
+.list span{font-weight:700;font-size:clamp(1.1rem,5.4vw,1.5rem);line-height:1.15}
+.chart{display:flex;align-items:flex-end;gap:5px;width:100%;height:200px;margin:22px 0 0}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.col i{display:block;width:100%;height:0;border-radius:8px 8px 0 0;background:rgba(255,255,255,.35);transition:height .9s cubic-bezier(.2,1,.3,1) calc(var(--i)*60ms + .35s)}
+.slide.on .col i{height:var(--h)}
+.col i.pk{background:var(--accent)}
+.col u{text-decoration:none;font-weight:700;font-size:.7rem;opacity:.8}
+.art{width:min(62vw,270px);aspect-ratio:1;border-radius:14px;margin:6px 0 22px;display:flex;align-items:center;justify-content:center;font-size:clamp(4.5rem,24vw,7.5rem);background:linear-gradient(135deg,var(--accent),#fff3);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.h2{font-weight:800;font-size:clamp(1.7rem,8.4vw,2.7rem);line-height:1.05;letter-spacing:-.02em;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.chips span{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.28);font-weight:700;font-size:.95rem}
+.card{width:100%;padding:20px 18px;border-radius:24px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.3)}
+.card .h2{font-size:clamp(1.4rem,7vw,2rem)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:16px 0}
+.grid small{display:block;font-weight:700;font-size:.78rem;opacity:.8}
+.grid strong{display:block;font-weight:800;font-size:clamp(1.5rem,8vw,2.2rem);line-height:1.1}
+.card p{margin:6px 0 0;font-weight:700;font-size:.95rem}
+.btns{display:none;flex-direction:column;gap:10px;margin-top:18px;width:100%}
+.slide.on .btns{display:flex}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:11px 20px;border:0;border-radius:999px;background:#fff;color:#111;font-family:inherit;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;touch-action:manipulation;position:relative;pointer-events:auto}
+.bars{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex;gap:4px;z-index:6}
+.pb{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:#fff}
+.pb.done i{width:100%}
+.pb.cur i{width:100%;animation:fill 6.5s linear}
+@keyframes fill{from{width:0}to{width:100%}}
+.close{position:absolute;top:calc(24px + env(safe-area-inset-top,0px));right:10px;z-index:7;min-width:48px;min-height:48px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;font-weight:700;text-decoration:none;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.zone{position:absolute;top:84px;bottom:0;z-index:5}
+.zl{left:0;width:33%}.zr{right:0;width:67%}
+.art img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.pl{margin-top:14px}
+.big.sm{font-size:clamp(2.2rem,11vw,3.6rem);line-height:1.05;letter-spacing:-.03em}
+.hint{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-weight:600;font-size:.8rem;opacity:.7;z-index:6;pointer-events:none;mix-blend-mode:difference;color:#fff}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bars" id="bars"></div>
+  <a class="close" id="close" href="index.html" aria-label="Volver al calendario">✕</a>
+  <div id="slides"></div>
+  <div class="zone zl" id="zl"></div>
+  <div class="zone zr" id="zr"></div>
+  <div class="hint" id="hint">Toca para avanzar</div>
+</div>
+<script>
+/* ===== EDITA AQUÍ TUS DATOS =====
+   Cada bloque es una pantalla. Tipos: intro, num, list, bars, top1, persona, recap.
+   bg = fondo (degradado) | fg = color del texto | ac = color de las formas
+   Evita las comillas dobles " dentro de los textos (usa «» o ').            */
+var SLIDES = [
+  {type:"intro", bg:"linear-gradient(160deg,#FF4D8D,#7B2FF7)", fg:"#fff", ac:"#FFD60A",
+    kicker:"Tu año en", title:"Wrapped 2026", sub:"Elena"},
+  {type:"num", bg:"linear-gradient(160deg,#FFD60A,#FF9F1C)", fg:"#1E1E1E", ac:"#FF4D8D",
+    kicker:"En 2026 te comiste", big:"57", unit:"spaguettis con verduras", txt:"Solo superada por ti misma en Azores."},
+  {type:"num", bg:"linear-gradient(160deg,#5B2EFF,#2D1B8F)", fg:"#fff", ac:"#C6FF3D",
+    kicker:"Te bebiste", big:"214", unit:"calimochos", txt:"En mi opinión pocos para ser tú"},
+  {type:"list", bg:"linear-gradient(160deg,#C6FF3D,#3DDC97)", fg:"#10301F", ac:"#fff",
+    kicker:"Tus frases más repetidas", title:"Top 5 de 2026",
+    items:["Cariiiiiiiiiiiiiii","¿Qué comemos?","ME HACES COSQUIS!!","Me cago en la pelos peluda","No me toques con las manos frías!!!"]},
+  {type:"num", bg:"linear-gradient(160deg,#FF4D8D,#FF8A5B)", fg:"#fff", ac:"#FFD60A",
+    kicker:"Pasamos juntas", big:"52340", unit:"minutos en la cama sin hacer nada", txt:"Eso son 36 días seguidos (ojalá el año que viene más)"},
+  {type:"bars", bg:"#121212", fg:"#fff", ac:"#C6FF3D",
+    kicker:"Tu año en abrazos", title:"Noviembre fue tu mes récord",
+    labels:["E","F","M","A","M","J","J","A","S","O","N","D"],
+    values:[40,35,50,45,60,70,85,90,55,323,352,0], txt:"Y todavía quedan los de este puente!!."},
+  {type:"num", bg:"linear-gradient(160deg,#FFD60A,#FF9F1C)", fg:"#1E1E1E", ac:"#FF4D8D",
+    kicker:"En 2026 me diste", big:"INFINITOS DECIMALES", unit:"besos", txt:"Me parecen pocos!!!!"},
+  {type:"top1", bg:"linear-gradient(160deg,#3D8BFF,#7B2FF7)", fg:"#fff", ac:"#FF4D8D",
+    kicker:"Nuestro plan del año", art:"🌇", title:"Atardecer y cervecita", sub:"Repetido 48 veces", txt:"Todos super guays menos el día que hacía tanto frio en las antenas uuu."},
+  {type:"song", bg:"linear-gradient(160deg,#1ED760,#0B6B34)", fg:"#fff", ac:"#C6FF3D",
+    kicker:"Nuestra canción del año", art:"assets/img/ayersone.jpeg", title:"Ayer soñé", sub:"Gracias por enseñarme esta música", txt:"Ni te imaginas lo especial que me hace sentir cuando suena esta parte y siempre nos miramos cantándola", audio:"assets/img/ayersone.mp3", link:""},
+  {type:"persona", bg:"linear-gradient(160deg,#FF9F1C,#FF4D8D)", fg:"#fff", ac:"#7B2FF7",
+    kicker:"Tu personalidad de 2026", title:"La Detective Dormilona",
+    chips:["Resuelve murdokus","Madruga poco","Tarta primero","Abrazos de calidad"],
+    txt:"Solo el 2% de las novias comparte este perfil."},
+  {type:"recap", bg:"linear-gradient(160deg,#7B2FF7,#FF4D8D 60%,#FFD60A)", fg:"#fff", ac:"#C6FF3D",
+    title:"Elena · 2026", stats:[["Spaguettis con verduras","57"],["Calimochos","214"],["Murdokus","27"],["Abrazos","3.412"]],
+    top:"Frase del año: No quiero ir a trabajar", persona:"Personalidad: La Detective Dormilona"}
+];
+
+/* ================================= */
+(function(){
+  var box=document.getElementById("slides"),bars=document.getElementById("bars"),hint=document.getElementById("hint");
+  var cur=-1,timer=null,els=[],pbs=[],au=null,aub=null;
+  function e(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function A(i,cls,html){return '<div class="a '+cls+'" style="--i:'+i+'">'+html+'</div>';}
+  function body(s){
+    var h="";
+    if(s.type==="intro")h=A(0,"kick",e(s.kicker))+A(1,"h1 huge",e(s.title))+A(2,"sub",e(s.sub));
+    else if(s.type==="num")h=A(0,"kick",e(s.kicker))+A(1,"big num"+(/^\d+$/.test(s.big)?"":" sm"),e(s.big))+A(2,"unit",e(s.unit))+A(3,"txt",e(s.txt));
+    else if(s.type==="list")h=A(0,"kick",e(s.kicker))+A(1,"h1",e(s.title))+'<ol class="list">'+s.items.map(function(t,k){return '<li class="a" style="--i:'+(k+2)+'"><b>'+(k+1)+'</b><span>'+e(t)+'</span></li>';}).join("")+'</ol>';
+    else if(s.type==="bars"){
+      var mx=Math.max.apply(null,s.values);
+      h=A(0,"kick",e(s.kicker))+A(1,"h1",e(s.title))+'<div class="chart">'+s.values.map(function(v,k){return '<div class="col"><i class="'+(v===mx?"pk":"")+'" style="--h:'+Math.round(v/mx*100)+'%;--i:'+k+'"></i><u>'+e(s.labels[k])+'</u></div>';}).join("")+'</div>'+A(3,"txt",e(s.txt));
+    }
+    else if(s.type==="top1"||s.type==="song"){var im=/\.(jpe?g|png|webp|gif)$/i.test(s.art);h=A(0,"kick",e(s.kicker))+A(1,"art",im?'<img src="'+e(s.art)+'" alt="">':e(s.art))+A(2,"h2",e(s.title))+A(3,"sub",e(s.sub))+A(4,"txt",e(s.txt||""))+(s.audio?'<button class="btn pl" type="button" data-src="'+e(s.audio)+'">▶ Escuchar</button>':"")+(s.link?'<a class="btn pl" target="_blank" rel="noopener" href="'+e(s.link)+'">Abrir en Spotify</a>':"");}
+    else if(s.type==="persona")h=A(0,"kick",e(s.kicker))+A(1,"h1",e(s.title))+A(2,"chips",s.chips.map(function(c){return "<span>"+e(c)+"</span>";}).join(""))+A(3,"txt",e(s.txt));
+    else if(s.type==="recap")h='<div class="a card" style="--i:0"><div class="h2">'+e(s.title)+'</div><div class="grid">'+s.stats.map(function(t){return "<div><small>"+e(t[0])+"</small><strong>"+e(t[1])+"</strong></div>";}).join("")+'</div><p>'+e(s.top)+'</p><p>'+e(s.persona)+'</p></div>'+
+      '<div class="btns"><button class="btn" id="again" type="button">↺ Volver a verlo</button><a class="btn" href="index.html" id="back">← Volver al calendario</a></div>';
+    return h;
+  }
+  SLIDES.forEach(function(s){
+    var d=document.createElement("div");d.className="slide";
+    d.style.background=s.bg;d.style.color=s.fg;d.style.setProperty("--accent",s.ac);
+    d.innerHTML='<div class="shapes"><span></span><span></span><span></span></div><div class="in">'+body(s)+'</div>';
+    box.appendChild(d);els.push(d);
+    var p=document.createElement("div");p.className="pb";p.innerHTML="<i></i>";bars.appendChild(p);pbs.push(p);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".pl[data-src]"),function(b){
+    b.addEventListener("click",function(){
+      if(au&&aub===b&&!au.paused){au.pause();b.textContent="▶ Escuchar";return;}
+      if(au)au.pause();
+      au=new Audio(b.getAttribute("data-src"));aub=b;au.play();b.textContent="⏸ Pausa";
+    });
+  });
+  function count(el,n){
+    var t0=null;
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1000,1);el.textContent=String(Math.round(n*p)).replace(/\B(?=(\d{3})+(?!\d))/g,".");if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+  function go(i){
+    if(i<0)i=0;
+    if(i>=SLIDES.length)return;
+    clearTimeout(timer);cur=i;if(au){au.pause();if(aub)aub.textContent="▶ Escuchar";}
+    els.forEach(function(el,k){el.className="slide"+(k===i?" on":"");});
+    pbs.forEach(function(b,k){b.className="pb"+(k<i?" done":(k===i?" cur":""));});
+    var s=SLIDES[i];
+    if(s.type==="num"&&/^\d+$/.test(s.big)){var n=els[i].querySelector(".num");n.textContent="0";count(n,parseInt(s.big,10));}
+    var last=(i===SLIDES.length-1);
+    hint.style.display=last?"none":"block";
+    if(!last&&s.type!=="song")timer=setTimeout(function(){go(cur+1);},6500);
+    else pbs[i].className="pb done";
+  }
+  document.getElementById("zr").addEventListener("click",function(){go(cur+1);});
+  document.getElementById("zl").addEventListener("click",function(){go(cur-1);});
+  var x0=null,app=document.getElementById("app");
+  app.addEventListener("touchstart",function(ev){x0=ev.touches[0].clientX;},{passive:true});
+  app.addEventListener("touchend",function(ev){
+    if(x0===null)return;var dx=ev.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>60){go(dx<0?cur+1:cur-1);}
+  },{passive:true});
+  document.addEventListener("keydown",function(ev){if(ev.key==="ArrowRight")go(cur+1);if(ev.key==="ArrowLeft")go(cur-1);});
+  var again=document.getElementById("again");
+  if(again)again.addEventListener("click",function(){go(0);});
+  function back(ev){if(document.referrer&&window.history.length>1){window.history.back();ev.preventDefault();}}
+  document.getElementById("close").addEventListener("click",back);
+  var b2=document.getElementById("back");if(b2)b2.addEventListener("click",back);
+  go(0);
+})();
+</script>
+</body>
+</html>
