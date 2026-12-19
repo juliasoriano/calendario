@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El trivial de nuestras postales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF7F2;--ink:#1E1E1E;--coral:#D66853;--forest:#5F7D5B;--ok:#4C9A5F;--bad:#C45643;--cream:#F5ECCB;--muted:#7A736A;--display:'Fredoka',"Trebuchet MS",system-ui,sans-serif;--text:'Nunito',"Avenir Next",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:var(--text);font-weight:500;line-height:1.4}
+.wrap{max-width:460px;margin:0 auto;padding:16px}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:2.5px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 var(--ink);background:var(--paper);font-weight:700;font-size:.92rem;color:var(--ink);text-decoration:none;touch-action:manipulation}
+h1{margin:16px 0 4px;font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,8.6vw,2.5rem);line-height:1.05;color:var(--coral);text-shadow:2.5px 2.5px 0 var(--ink)}
+.lead{margin:0;color:var(--muted);font-weight:700;font-size:.95rem}
+.stats{display:flex;gap:10px;margin:14px 0}
+.pill{flex:1;padding:8px;text-align:center;background:#fff;border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);font-family:var(--display);font-weight:700}
+.pill small{display:block;font-family:var(--text);font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.q{margin:0 0 14px;padding:16px;background:var(--cream);border:2.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,5vw,1.35rem);line-height:1.25}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;aspect-ratio:1;padding:0;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);background:#fff;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.opt img{display:block;width:100%;height:100%;object-fit:cover}
+.opt .miss{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:8px;text-align:center;background:#EFE8DA;color:var(--muted);font-weight:700;font-size:.85rem}
+.opt.ok{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok)}
+.opt.no{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad)}
+.opt.dim{opacity:.45}
+.opt.ok::after,.opt.no::after{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.1rem}
+.opt.ok::after{content:"✓";background:var(--ok)}
+.opt.no::after{content:"✕";background:var(--bad)}
+.fb{min-height:3em;margin:14px 0 8px;text-align:center;font-weight:700}
+.fb b{display:block;font-family:var(--display);font-size:1.25rem}
+.fb.ok b{color:var(--ok)}.fb.no b{color:var(--bad)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:11px 20px;border:2.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);background:#fff;color:var(--ink);font-family:var(--display);font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;touch-action:manipulation;margin-top:10px}
+.btn.main{background:var(--coral);color:#fff}
+.end{text-align:center}
+.end .big{margin:10px 0 0;font-family:var(--display);font-weight:700;font-size:4rem;line-height:1;color:var(--coral)}
+.end h2{margin:6px 0;font-family:var(--display);font-size:1.5rem;color:var(--forest)}
+.end p{font-weight:700}
+.conf{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.conf span{position:absolute;top:-30px;font-size:1.6rem;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" id="back" href="index.html">← Volver al calendario</a>
+  <h1>El trivial de nuestras postales</h1>
+  <p class="lead">A ver si es verdad que te gusta ver las postales jeje.</p>
+  <div class="stats">
+    <div class="pill"><small>Pregunta</small><span id="n">1/12</span></div>
+    <div class="pill"><small>Aciertos</small><span id="s">0</span></div>
+  </div>
+  <div id="game"></div>
+</main>
+<div class="conf" id="conf"></div>
+<script>
+/* ===== EDITA AQUÍ =====
+   Cada pregunta: t = la frase | lugar = lo que se muestra al responder | ok = la foto CORRECTA.
+   Solo hace falta subir esa foto. Las otras 3 opciones salen de las fotos de las demás preguntas
+   (y de EXTRAS, si quieres añadir más fotos de relleno). Usa nombres sin acentos ni espacios.   */
+var QUESTIONS = [
+  {t:"La señora que nos bendijo en el patio de la calleja de las flores.", lugar:"Córdoba · enero", ok:"assets/img/01.jpeg"},
+  {t:"Vimos la nieve (Julia no suele ver mucha nieve y ha flipado por la mañana).", lugar:"Soria · febrero", ok:"assets/img/02.jpeg"},
+  {t:"Echamos el día en Madrid y Elena por fin conoció a la Tiros.", lugar:"Madrid · mayo", ok:"assets/img/03.jpeg"},
+  {t:"Fuimos a la laguna negra y devolvimos una cartera llenita de dinero.", lugar:"Soria · mayo", ok:"assets/img/04.jpeg"},
+  {t:"Fuimos a la playa 3 días y vimos 3 atardeceres muy chulos.", lugar:"Granada · junio", ok:"assets/img/05.jpeg"},
+  {t:"Nos hemos metido en la piscina y hemos cazado un montón de abejas.", lugar:"Sasamón · julio", ok:"assets/img/06.jpeg"},
+  {t:"Julia conoció a los primos de Elena y vio el eclipse con su familia en Villegas.", lugar:"Burgos · agosto", ok:"assets/img/08.jpeg"},
+  {t:"Fuimos a hacer kayak por el cumple de Elena.", lugar:"Burgos · agosto", ok:"assets/img/08.jpeg"},
+  {t:"Vimos muchos pececitos juntas.", lugar:"Alicante · agosto", ok:"assets/img/09.jpeg"},
+  {t:"Hemos estado en Betanzos comiendo tortilla y haciendo rutita.", lugar:"A Coruña · septiembre", ok:"assets/img/10.jpeg"},
+  {t:"La torre de Hércules ha sido nuestro lugar, el más chulo.", lugar:"A Coruña · otoño", ok:"assets/img/11.jpeg"},
+  {t:"Hicimos una pegatinita súper chula del equipo galleton.", lugar:"Burgos · diciembre", ok:"assets/img/12.jpeg"}
+];
+var EXTRAS = [];
+var END_TITLE = "¡Fin del trivial!";
+var END_MSG = "Ojalá poder hacer un trivial 1000 veces más largo el año que viene, te quiero <3";
+/* ======================= */
+(function(){
+  var game=document.getElementById("game"),total=QUESTIONS.length,qi=0,score=0,answered=false;
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function top(){document.getElementById("n").textContent=Math.min(qi+1,total)+"/"+total;document.getElementById("s").textContent=score;}
+  function show(){
+    answered=false;top();
+    var q=QUESTIONS[qi];
+    var pool=[];QUESTIONS.forEach(function(o,i){if(i!==qi)pool.push(o.ok);});
+    pool=shuffle(pool.concat(EXTRAS).filter(function(p){return p!==q.ok;}));
+    var opts=shuffle([q.ok].concat(pool.slice(0,3)));
+    var h='<p class="q">'+esc(q.t)+'</p><div class="opts">';
+    opts.forEach(function(p){h+='<button type="button" class="opt" data-p="'+esc(p)+'"><img src="'+esc(p)+'" alt="Opción"></button>';});
+    h+='</div><div class="fb" id="fb"></div><div id="nx"></div>';
+    game.innerHTML=h;
+    Array.prototype.forEach.call(game.querySelectorAll(".opt"),function(b){
+      b.querySelector("img").addEventListener("error",function(){b.innerHTML='<div class="miss">Falta la foto</div>';});
+      b.addEventListener("click",function(){answer(b,q);});
+    });
+  }
+  function answer(b,q){
+    if(answered)return;answered=true;
+    var right=b.getAttribute("data-p")===q.ok,fb=document.getElementById("fb");
+    Array.prototype.forEach.call(game.querySelectorAll(".opt"),function(o){
+      if(o.getAttribute("data-p")===q.ok)o.classList.add("ok");else if(o===b)o.classList.add("no");else o.classList.add("dim");
+    });
+    if(right)score++;
+    top();
+    fb.className="fb "+(right?"ok":"no");
+    fb.innerHTML="<b>"+(right?"¡Esa es!":"Casi... no te las sabes tan bien eee")+"</b>"+esc(q.lugar);
+    var last=qi===total-1;
+    document.getElementById("nx").innerHTML='<button type="button" class="btn main" id="go">'+(last?"Ver resultado":"Siguiente →")+"</button>";
+    document.getElementById("go").addEventListener("click",function(){if(last)end();else{qi++;show();window.scrollTo(0,0);}});
+  }
+  function end(){
+    qi=total;top();
+    var msg=score===total?"¡Memoria perfecta!":(score>=total*0.7?"¡Qué buena memoria!":(score>=total*0.4?"No está mal, pero toca repasar las postales":"Toca repasar las postales juntas"));
+    game.innerHTML='<div class="end"><div class="big">'+score+"/"+total+"</div><h2>"+esc(END_TITLE)+"</h2><p>"+esc(msg)+"</p><p>"+esc(END_MSG)+'</p><button type="button" class="btn main" id="again">Jugar otra vez</button><a class="btn" id="back2" href="index.html">← Volver al calendario</a></div>';
+    document.getElementById("again").addEventListener("click",function(){qi=0;score=0;document.getElementById("conf").innerHTML="";show();});
+    document.getElementById("back2").addEventListener("click",back);
+    var em=["📷","❤️","✨","🌅","💗"],h="";
+    for(var i=0;i<28;i++)h+='<span style="left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*1.2)+'s">'+em[i%em.length]+"</span>";
+    document.getElementById("conf").innerHTML=h;
+  }
+  function back(e){if(document.referrer&&window.history.length>1){window.history.back();e.preventDefault();}}
+  document.getElementById("back").addEventListener("click",back);
+  show();
+})();
+</script>
+</body>
+</html>
