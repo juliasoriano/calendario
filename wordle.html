@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro Wordle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF7F2;--ink:#1E1E1E;--coral:#D66853;--forest:#5F7D5B;--ok:#4C9A5F;--pres:#E0B341;--abs:#8A8479;--cream:#F5ECCB;--muted:#7A736A;--display:'Fredoka',"Trebuchet MS",system-ui,sans-serif;--text:'Nunito',"Avenir Next",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:var(--text);font-weight:500;line-height:1.35}
+.wrap{max-width:440px;margin:0 auto;padding:12px 12px 20px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2.5px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 var(--ink);background:var(--paper);font-weight:700;font-size:.9rem;color:var(--ink);text-decoration:none;touch-action:manipulation}
+h1{margin:10px 0 2px;font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,8vw,2.3rem);line-height:1.05;color:var(--coral);text-shadow:2px 2px 0 var(--ink)}
+.lead{margin:0;color:var(--muted);font-weight:700;font-size:.9rem}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.pill{padding:6px 12px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);font-family:var(--display);font-weight:700;font-size:.95rem}
+.hintbtn{padding:6px 12px;border:2.5px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);background:var(--cream);font-family:var(--display);font-weight:700;font-size:.95rem;cursor:pointer;touch-action:manipulation}
+.clue{display:none;margin:0 0 10px;padding:8px 12px;background:var(--cream);border:2px solid var(--ink);border-radius:12px;font-weight:700;font-size:.92rem}
+.clue.on{display:block}
+.board{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(100%,320px);margin:0 auto 10px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.t{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2.5px solid #C9C2B4;border-radius:8px;background:#fff;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,8vw,2rem);text-transform:uppercase;transition:transform .15s}
+.t.f{border-color:var(--ink)}
+.t.c{background:var(--ok);border-color:var(--ok);color:#fff}
+.t.p{background:var(--pres);border-color:var(--pres);color:#fff}
+.t.a{background:var(--abs);border-color:var(--abs);color:#fff}
+.t.flip{animation:fl .5s}
+@keyframes fl{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.row.sh{animation:sk .35s}
+@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{min-height:3.2em;margin:4px 0 6px;text-align:center;font-weight:700;font-size:.95rem}
+.msg b{display:block;font-family:var(--display);font-size:1.2rem}
+.msg.ok b{color:var(--ok)}.msg.no b{color:var(--coral)}
+.kb{display:flex;flex-direction:column;gap:6px}
+.kr{display:flex;gap:4px;justify-content:center}
+.k{flex:1;max-width:40px;min-height:46px;padding:0;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-family:var(--display);font-weight:700;font-size:1rem;cursor:pointer;touch-action:manipulation}
+.k.w{max-width:62px;flex:1.6;font-size:.78rem;background:var(--cream)}
+.k.c{background:var(--ok);color:#fff;border-color:var(--ok)}
+.k.p{background:var(--pres);color:#fff;border-color:var(--pres)}
+.k.a{background:var(--abs);color:#fff;border-color:var(--abs)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 18px;border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);background:#fff;color:var(--ink);font-family:var(--display);font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;touch-action:manipulation;margin-top:8px}
+.btn.main{background:var(--coral);color:#fff}
+.end{text-align:center;padding-top:8px}
+.end .big{font-family:var(--display);font-weight:700;font-size:4rem;line-height:1;color:var(--coral)}
+.end h2{margin:6px 0;font-family:var(--display);font-size:1.5rem;color:var(--forest)}
+.end p{font-weight:700}
+.conf{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.conf span{position:absolute;top:-30px;font-size:1.6rem;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" id="back" href="index.html">← Volver al calendario</a>
+  <h1>Nuestro Wordle</h1>
+  <p class="lead">Adivina la palabra de 5 letras en 6 intentos. Todas son de nuestro año.</p>
+  <div id="app"></div>
+</main>
+<div class="conf" id="conf"></div>
+<script>
+/* ===== EDITA AQUÍ =====
+   w = la palabra (5 letras, MAYÚSCULAS, sin acentos ni Ñ) | c = el recuerdo que sale al terminar.
+   ROUNDS = cuántas palabras salen en cada partida (se eligen al azar de la lista). */
+var ROUNDS = 6;
+var WORDS = [
+  {w:"PATOS", c:"El puente de Córdoba, nuestro sitio favorito, y sus patos."},
+  {w:"NIEVE", c:"La guerra que aún tenemmos pendiente jjj"},
+  {w:"TARTA", c:"La de queso que hiciste y que estaba para chuparse los dedos jjjjjj."},
+  {w:"ABEJA", c:"Las que cazamos en la piscina de Sasamón."},
+  {w:"KAYAK", c:"El plan del cumpleaños de Elena."},
+  {w:"PULPO", c:"El pulpito que nos comimos en A Coruña, con mucha Estrella Galicia."},
+  {w:"BARCO", c:"Casi morimos dos veces en Alicante, en el barco y yendo al barco."},
+  {w:"SUSHI", c:"Donde la ternera es nuestro favorito jj"},
+  {w:"FOCAS", c:"Fuimos al acuario a ver foquitas."},
+  {w:"LUCES", c:"Las de Burgos con churritos con chocolate, y las de Navidad en Vigo."}
+];
+var END_TITLE = "¡Se acabó el Wordle!";
+var END_MSG = "Espero que te haya gustado, y que las hayas adivinado mejor que el autodefinidos jejeje, te quiero <3";
+/* ======================= */
+(function(){
+  var app=document.getElementById("app"),list,idx,solved,target,row,col,over,keyState,tiles,rowsEl,msgEl,clueEl;
+  var KROWS=["QWERTYUIOP","ASDFGHJKLÑ","ZXCVBNM"];
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function start(){
+    list=shuffle(WORDS).slice(0,Math.min(ROUNDS,WORDS.length));idx=0;solved=0;
+    document.getElementById("conf").innerHTML="";load();
+  }
+  function load(){
+    var o=list[idx];target=o.w.toUpperCase();row=0;col=0;over=false;keyState={};
+    var h='<div class="top"><span class="pill">Palabra '+(idx+1)+"/"+list.length+'</span><button type="button" class="hintbtn" id="hb">💡 Pista</button></div>';
+    h+='<p class="clue" id="clue">'+esc(o.c)+'</p><div class="board" id="board">';
+    for(var r=0;r<6;r++){h+='<div class="row">';for(var c=0;c<5;c++)h+='<div class="t"></div>';h+="</div>";}
+    h+='</div><div class="msg" id="msg"></div><div id="nx"></div><div class="kb" id="kb"></div>';
+    app.innerHTML=h;
+    rowsEl=app.querySelectorAll(".row");msgEl=document.getElementById("msg");clueEl=document.getElementById("clue");
+    tiles=[];Array.prototype.forEach.call(rowsEl,function(r){tiles.push(r.querySelectorAll(".t"));});
+    document.getElementById("hb").addEventListener("click",function(){clueEl.classList.toggle("on");});
+    buildKb();
+  }
+  function buildKb(){
+    var kb=document.getElementById("kb");
+    KROWS.forEach(function(rw,ri){
+      var d=document.createElement("div");d.className="kr";
+      if(ri===2)d.appendChild(key("ENVIAR","w",enter));
+      rw.split("").forEach(function(ch){d.appendChild(key(ch,"",function(){type(ch);}));});
+      if(ri===2)d.appendChild(key("⌫","w",del));
+      kb.appendChild(d);
+    });
+  }
+  function key(label,cls,fn){
+    var b=document.createElement("button");b.type="button";b.className="k "+cls;b.textContent=label;b.dataset.k=label;
+    b.addEventListener("click",fn);return b;
+  }
+  function say(t){msgEl.className="msg";msgEl.textContent=t;}
+  function type(ch){if(over||col>=5)return;var t=tiles[row][col];t.textContent=ch;t.classList.add("f");col++;}
+  function del(){if(over||col<=0)return;col--;var t=tiles[row][col];t.textContent="";t.classList.remove("f");}
+  function enter(){
+    if(over)return;
+    if(col<5){rowsEl[row].classList.remove("sh");void rowsEl[row].offsetWidth;rowsEl[row].classList.add("sh");say("Faltan letras.");return;}
+    var g="";for(var i=0;i<5;i++)g+=tiles[row][i].textContent;
+    var res=["a","a","a","a","a"],left={},i2;
+    for(i2=0;i2<5;i2++){if(g[i2]===target[i2])res[i2]="c";else left[target[i2]]=(left[target[i2]]||0)+1;}
+    for(i2=0;i2<5;i2++){if(res[i2]!=="c"&&left[g[i2]]>0){res[i2]="p";left[g[i2]]--;}}
+    var r=row;
+    for(i2=0;i2<5;i2++)(function(i3){setTimeout(function(){
+      var t=tiles[r][i3];t.classList.add("flip");
+      setTimeout(function(){t.classList.add(res[i3]);paintKey(g[i3],res[i3]);},250);
+    },i3*220);})(i2);
+    var win=g===target;row++;col=0;
+    if(win||row===6){over=true;setTimeout(function(){finish(win);},5*220+500);}
+    else say("");
+  }
+  function paintKey(ch,st){
+    var rank={a:1,p:2,c:3},cur=keyState[ch];
+    if(cur&&rank[cur]>=rank[st])return;keyState[ch]=st;
+    var k=document.querySelector('.k[data-k="'+ch+'"]');if(k){k.classList.remove("a","p","c");k.classList.add(st);}
+  }
+  function finish(win){
+    if(win)solved++;
+    var o=list[idx];
+    msgEl.className="msg "+(win?"ok":"no");
+    msgEl.innerHTML="<b>"+(win?"¡Eso es! "+target:"Era "+target)+"</b>"+esc(o.c);
+    var last=idx===list.length-1;
+    var nx=document.getElementById("nx");
+    nx.innerHTML='<button type="button" class="btn main" id="go">'+(last?"Ver resultado":"Siguiente palabra →")+"</button>";
+    document.getElementById("go").addEventListener("click",function(){if(last)end();else{idx++;load();window.scrollTo(0,0);}});
+  }
+  function end(){
+    app.innerHTML='<div class="end"><div class="big">'+solved+"/"+list.length+"</div><h2>"+esc(END_TITLE)+"</h2><p>Has adivinado "+solved+" de "+list.length+" palabras.</p><p>"+esc(END_MSG)+'</p><button type="button" class="btn main" id="again">Jugar otra vez</button><a class="btn" id="back2" href="index.html">← Volver al calendario</a></div>';
+    document.getElementById("again").addEventListener("click",start);
+    document.getElementById("back2").addEventListener("click",back);
+    var em=["🍰","❤️","✨","🦆","💗"],h="";
+    for(var i=0;i<28;i++)h+='<span style="left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*1.2)+'s">'+em[i%em.length]+"</span>";
+    document.getElementById("conf").innerHTML=h;
+  }
+  document.addEventListener("keydown",function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey||!document.getElementById("kb"))return;
+    if(e.key==="Enter"){enter();e.preventDefault();}
+    else if(e.key==="Backspace"){del();e.preventDefault();}
+    else if(/^[a-zA-ZñÑ]$/.test(e.key))type(e.key.toUpperCase());
+  });
+  function back(e){if(document.referrer&&window.history.length>1){window.history.back();e.preventDefault();}}
+  document.getElementById("back").addEventListener("click",back);
+  start();
+})();
+</script>
+</body>
+</html>
