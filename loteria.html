@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteo de Navidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF7F2;--ink:#1E1E1E;--coral:#D66853;--forest:#5F7D5B;--gold:#DFC484;--cream:#F5ECCB;--muted:#7A736A;--display:'Fredoka',"Trebuchet MS",system-ui,sans-serif;--text:'Nunito',"Avenir Next",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:var(--text);font-weight:500;line-height:1.4}
+.wrap{max-width:440px;margin:0 auto;padding:16px}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:2.5px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 var(--ink);background:var(--paper);font-weight:700;font-size:.92rem;color:var(--ink);text-decoration:none;touch-action:manipulation}
+h1{margin:16px 0 4px;font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,8.6vw,2.5rem);line-height:1.05;color:var(--coral);text-shadow:2.5px 2.5px 0 var(--ink)}
+.lead{margin:0 0 14px;color:var(--muted);font-weight:700;font-size:.95rem}
+.tix{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tk{position:relative;padding:12px 8px;text-align:center;background:#FFF8E1;border:2.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;touch-action:manipulation;font-family:var(--text);color:var(--ink)}
+.tk::before{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(30,30,30,.35);border-radius:8px;pointer-events:none}
+.tk small{display:block;font-weight:700;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+.tk b{display:block;margin:6px 0;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,8.4vw,2rem);letter-spacing:.06em}
+.tk span{font-size:.7rem;color:var(--muted);font-weight:700}
+.tk.sel{background:var(--gold);transform:translateY(-2px)}
+.mine{margin:10px auto 0;max-width:230px}
+.drum{position:relative;width:210px;height:210px;margin:12px auto 0;border:4px solid var(--ink);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--cream));box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.ring{position:absolute;inset:0;border-radius:50%}
+.ring.spin{animation:rot 1.1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ball{position:absolute;width:28px;height:28px;margin:-14px;border:2px solid var(--ink);border-radius:50%;background:var(--coral);color:#fff;font-family:var(--display);font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center}
+.ball:nth-child(3n){background:var(--forest)}
+.ball:nth-child(3n+1){background:#E0B341;color:var(--ink)}
+.ring.spin .ball{animation:cnt 1.1s linear infinite}
+@keyframes cnt{to{transform:rotate(-360deg)}}
+.chute{width:40px;height:14px;margin:-2px auto 0;border:3px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;background:#fff}
+.digits{display:flex;justify-content:center;gap:6px;margin:16px 0 4px}
+.dg{width:46px;height:60px;display:flex;align-items:center;justify-content:center;background:#fff;border:2.5px solid var(--ink);border-radius:10px;box-shadow:2px 2px 0 var(--ink);font-family:var(--display);font-weight:700;font-size:2rem}
+.dg.lock{background:var(--gold)}
+.hint{text-align:center;font-weight:700;color:var(--muted);margin:8px 0 0;min-height:1.4em}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:11px 20px;border:2.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);background:#fff;color:var(--ink);font-family:var(--display);font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer;touch-action:manipulation;margin-top:12px}
+.btn.main{background:var(--coral);color:#fff}
+.btn[disabled]{opacity:.5;cursor:default}
+.res{text-align:center;padding:18px;background:var(--cream);border:2.5px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink)}
+.res .tier{font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--forest)}
+.res .num{font-family:var(--display);font-weight:700;font-size:2.4rem;letter-spacing:.06em;line-height:1.1}
+.res .prize{margin:10px 0;font-family:var(--display);font-weight:600;font-size:1.35rem;line-height:1.25;color:var(--coral)}
+.res p{margin:6px 0;font-weight:700}
+.conf{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.conf span{position:absolute;top:-30px;font-size:1.6rem;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.oth{display:grid;gap:8px;margin-top:12px}
+.oi{padding:10px 12px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.oi small{display:block;font-weight:700;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.oi b{display:block;font-family:var(--display);color:var(--forest)}
+.oi span{font-size:.92rem;font-weight:600}
+.twist{margin-top:14px;padding:16px;text-align:center;background:var(--cream);border:2.5px dashed var(--coral);border-radius:16px;font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.3;color:var(--ink)}
+.twist b{display:block;margin-bottom:8px;font-size:1.5rem;line-height:1.15;color:var(--coral)}
+.twist span{display:block;font-weight:600;font-size:1.05rem}
+#drawn{color:var(--muted)}
+.twist em{display:block;margin-top:10px;font-style:normal;font-family:var(--text);font-weight:700;font-size:.85rem;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" id="back" href="index.html">← Volver al calendario</a>
+  <h1>Sorteo de Navidad</h1>
+
+  <section id="s1">
+    <p class="lead">Elige tu décimo. Ojo: solo se puede elegir uno.</p>
+    <div class="tix" id="tix"></div>
+  </section>
+
+  <section id="s2" hidden>
+    <p class="lead">Tu décimo está listo. ¡Que ruede el bombo!</p>
+    <div class="tix mine"><div class="tk sel" id="mine"></div></div>
+    <div class="drum"><div class="ring" id="ring"></div></div>
+    <div class="chute"></div>
+    <div class="digits" id="dig"></div>
+    <p class="hint" id="hint">Número premiado</p>
+    <button type="button" class="btn main" id="spin">🎰 Girar el bombo</button>
+    <button type="button" class="btn" id="change">Cambiar de décimo</button>
+  </section>
+
+  <section id="s3" hidden>
+    <div class="res">
+      <div class="tier" id="tier"></div>
+      <div class="num" id="rnum"></div>
+      <p id="drawn"></p>
+      <div class="prize" id="prize"></div>
+      <p id="msg"></p>
+    </div>
+    <p class="hint" id="count"></p>
+    <button type="button" class="btn main" id="spin2">🎰 Girar otra vez</button>
+    <button type="button" class="btn" id="giveup">🏳️ Rendirme</button>
+  </section>
+
+  <section id="s4" hidden>
+    <div class="twist" id="twist"><b id="tt"></b><span id="tm"></span><em id="tc"></em></div>
+    <button type="button" class="btn main" id="again">Jugar otra vez</button>
+    <a class="btn" id="back2" href="index.html">← Volver al calendario</a>
+  </section>
+</main>
+<div class="conf" id="conf"></div>
+<script>
+/* ===== EDITA AQUÍ =====
+   TICKETS = los 4 números de los décimos (5 cifras).
+   PRIZES  = las frases de consolación; van saliendo una por intento (nunca toca nada, es el chiste).
+   TRY_MSGS = comentarios según el número de intento (el último se repite).
+   TWIST_TITLE y TWIST = el giro bonito que sale cuando se rinde. Pon aquí tus palabras. */
+var TICKETS = ["73845", "22126", "04101", "92832"];
+var PRIZES = [
+  {tier:"SIN PREMIO", text:"Lo sentimos, este décimo no ha sido premiado. Se recomienda no dejar el trabajo."},
+  {tier:"CASI", text:"Te ha faltado una cifra. Y suerte."},
+  {tier:"NO ES TU DIA DE SUERTE", text:"No te ha tocado nada."},
+  {tier:"REINTEGRO (0 €)", text:"Se te devuelve exactamente lo que jugaste: nada."},
+  {tier:"NI LA PEDREA", text:"Ni la pedrea, que es lo más fácil de ganar."}
+];
+var TRY_MSGS = [
+  "Gracias por participar. Esperamos verla pronto en el siguiente sorteo.",
+  "A la segunda va la vencida... o no.",
+  "Insistir es de valientes. Ganar, de otros.",
+  "La estadística y tú no os lleváis bien.",
+  "La dirección admira tu constancia. Tu suerte, menos.",
+  "Esto ya es un hobby."
+];
+var TWIST_TITLE = "CARIII TE HAS RENDIDO";
+var TWIST = 'Y menos mal porque creo que no te iba a tocar nada jjjj. Cari!!! no hay que ser avariciosa!! Ya sabes lo que dicen... afortunado en el juego, desafortunado en el amor. Y creo que también vale al revés: afortuando en el amor, desafortunado en el juego. Yo no sé tu que preferirías, pero a mi me hace mil veces más feliz el premio y la suerte que tuve yo el día que decidí irme a Azores que cualquier premio gordo que me pueda tocar en la lotería (aunque tampoco me quejaría las cosas como son jeje). Así que, espero que no esperaras que te tocara algún premio de estos porque, yo al menos, ya me ha tocado el mayor premio de la navidad contigo. Te quiero <3';
+/* ======================= */
+(function(){
+  var s1=document.getElementById("s1"),s2=document.getElementById("s2"),s3=document.getElementById("s3"),s4=document.getElementById("s4");
+  var chosen=null,order=[],tries=0,drawn="",spinning=false;
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function ticketHtml(n,i){return "<small>Lotería Nacional</small><b>"+esc(n)+"</b><span>Serie 22 · Fracción "+(i+1)+"</span>";}
+  function show(sec){[s1,s2,s3,s4].forEach(function(x){x.hidden=x!==sec;});window.scrollTo(0,0);}
+  var tix=document.getElementById("tix");
+  TICKETS.forEach(function(n,i){
+    var b=document.createElement("button");b.type="button";b.className="tk";b.innerHTML=ticketHtml(n,i);
+    b.addEventListener("click",function(){choose(n,i);});tix.appendChild(b);
+  });
+  var ring=document.getElementById("ring");
+  for(var k=0;k<12;k++){
+    var a=k/12*2*Math.PI,r=74,b=document.createElement("div");b.className="ball";
+    b.style.left=(105+r*Math.cos(a))+"px";b.style.top=(105+r*Math.sin(a))+"px";
+    b.textContent=Math.floor(Math.random()*90+10);ring.appendChild(b);
+  }
+  var dig=document.getElementById("dig"),dgs=[];
+  for(var d=0;d<5;d++){var e=document.createElement("div");e.className="dg";e.textContent="?";dig.appendChild(e);dgs.push(e);}
+  function choose(n,i){
+    chosen={n:n,i:i};tries=0;order=shuffle(PRIZES);
+    document.getElementById("mine").innerHTML=ticketHtml(n,i);
+    reset();show(s2);
+  }
+  function reset(){
+    dgs.forEach(function(e){e.textContent="?";e.className="dg";});
+    document.getElementById("hint").textContent="Número premiado";
+    document.getElementById("spin").disabled=false;document.getElementById("change").disabled=false;
+    ring.classList.remove("spin");spinning=false;
+  }
+  function pickDrawn(){
+    var n;do{n="";for(var i=0;i<5;i++)n+=Math.floor(Math.random()*10);}while(TICKETS.indexOf(n)>-1||n===drawn);
+    return n;
+  }
+  function spin(){
+    if(spinning)return;spinning=true;
+    document.getElementById("spin").disabled=true;document.getElementById("change").disabled=true;
+    document.getElementById("hint").textContent="Girando...";
+    ring.classList.add("spin");
+    drawn=pickDrawn();
+    var target=drawn.split(""),locked=[false,false,false,false,false];
+    var iv=setInterval(function(){dgs.forEach(function(e,i){if(!locked[i])e.textContent=Math.floor(Math.random()*10);});},70);
+    for(var i=0;i<5;i++)(function(i){setTimeout(function(){locked[i]=true;dgs[i].textContent=target[i];dgs[i].className="dg lock";},1300+i*550);})(i);
+    setTimeout(function(){clearInterval(iv);ring.classList.remove("spin");document.getElementById("hint").textContent="¡Y el número premiado es...!";},1300+4*550+50);
+    setTimeout(showResult,1300+4*550+1100);
+  }
+  function party(){
+    var em=["❤️","✨","🎄","⭐","💗"],h="";
+    for(var i=0;i<30;i++)h+='<span style="left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*1.2)+'s">'+em[i%em.length]+"</span>";
+    document.getElementById("conf").innerHTML=h;
+  }
+  function showResult(){
+    tries++;
+    var p=order[(tries-1)%order.length];
+    document.getElementById("tier").textContent=p.tier;
+    document.getElementById("rnum").textContent=chosen.n;
+    document.getElementById("drawn").textContent="Número premiado: "+drawn;
+    document.getElementById("prize").textContent=p.text;
+    document.getElementById("msg").textContent=TRY_MSGS[Math.min(tries-1,TRY_MSGS.length-1)];
+    document.getElementById("count").textContent="Intentos: "+tries;
+    spinning=false;show(s3);
+  }
+  function giveUp(){
+    document.getElementById("tt").textContent=TWIST_TITLE;
+    document.getElementById("tm").textContent=TWIST;
+    document.getElementById("tc").textContent="Te has rendido tras "+tries+(tries===1?" intento.":" intentos.");
+    show(s4);party();
+  }
+  document.getElementById("spin").addEventListener("click",spin);
+  document.getElementById("spin2").addEventListener("click",function(){reset();show(s2);setTimeout(spin,250);});
+  document.getElementById("giveup").addEventListener("click",giveUp);
+  document.getElementById("change").addEventListener("click",function(){reset();show(s1);});
+  document.getElementById("again").addEventListener("click",function(){document.getElementById("conf").innerHTML="";reset();show(s1);});
+  function back(e){if(document.referrer&&window.history.length>1){window.history.back();e.preventDefault();}}
+  document.getElementById("back").addEventListener("click",back);
+  document.getElementById("back2").addEventListener("click",back);
+})();
+</script>
+</body>
+</html>
